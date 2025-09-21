@@ -1,0 +1,61 @@
+﻿@model Prescription
+@{
+    string title = ViewBag.Action + " Prescription";
+    ViewData["Title"] = title;
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="h4 mb-0">@title</h2>
+                </div>
+
+                <div class="card-body">
+                    <form asp-action="Edit" method="post">
+                        <div class="mb-4">
+                            <label asp-for="MedicationName" class="form-label fw-bold">Medication Name</label>
+                            <input asp-for="MedicationName" class="form-control form-control-lg">
+                            <span asp-validation-for="MedicationName" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="FillStatus" class="form-label fw-bold">Fill Status</label>
+                            <select asp-for="FillStatus" class="form-select">
+                                <option value="New">New</option>
+                                <option value="Filled">Filled</option>
+                                <option value="Pending">Pending</option>
+                            </select>
+                            <span asp-validation-for="FillStatus" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Cost" class="form-label fw-bold">Cost</label>
+                            <input asp-for="Cost" class="form-control">
+                            <span asp-validation-for="Cost" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="RequestTime" class="form-label fw-bold">Request Time</label>
+                            <input asp-for="RequestTime" type="date" class="form-control">
+                            <span asp-validation-for="RequestTime" class="text-danger small"></span>
+                        </div>
+
+                        <input type="hidden" asp-for="PrescriptionId" />
+
+                        <!-- Buttons -->
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary me-md-2">
+                                <i class="bi bi-x-circle"></i> Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-save"></i> Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
